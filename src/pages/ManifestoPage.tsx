@@ -115,15 +115,15 @@ export function ManifestoPage() {
               <button
                 type="button"
                 className="story-photo-card"
-                onClick={() => openLightboxById('img-sisters-unity')}
+                onClick={() => openLightboxById('img-comrade-gathering')}
               >
                 <img
-                  src={mediaUrl('ucp-sisters-unity.webp')}
-                  alt="Female comrades in official UCP blue t-shirts"
+                  src={mediaUrl('ucp-comrade-campus-gathering.webp')}
+                  alt="A comrade shares a moment with fellow students"
                   loading="lazy"
                   className="img-focus-top"
                 />
-                <span>Women in UCP</span>
+                <span>Comrades in Community</span>
               </button>
             </div>
           </div>

@@ -81,42 +81,15 @@ export function LeaderPage() {
               </div>
             </div>
 
-            <div className="leader-secondary-visuals">
-              <button
-                type="button"
-                className="leader-poster-peek"
-                onClick={() => openLightboxById('img-dr-owino-poster')}
-              >
-                <img
-                  src={siteConfig.leader.posterImage}
-                  alt="Hon. Dr. Owino Samuel Campaign Poster"
-                />
-                <div>
-                  <span className="peek-kicker">OFFICIAL CAMPAIGN VISUAL</span>
-                  <strong>26/27 Mandate Poster</strong>
-                  <small>Inspect full resolution</small>
-                </div>
-                <ArrowUpRight size={16} />
-              </button>
-
-              <button
-                type="button"
-                className="leader-poster-peek"
-                onClick={() => openLightboxById('img-dr-owino-exec')}
-              >
-                <img
-                  src={siteConfig.leader.executivePortrait}
-                  alt="Dr. Samuel Owino dark suit portrait"
-                  className="img-focus-top"
-                />
-                <div>
-                  <span className="peek-kicker">EXECUTIVE GALLERY</span>
-                  <strong>Official Studio Portrait</strong>
-                  <small>View in lightbox</small>
-                </div>
-                <ArrowUpRight size={16} />
-              </button>
-            </div>
+            <button
+              type="button"
+              className="leader-poster-peek leader-secondary-visuals"
+              onClick={() => openLightboxById('img-duncan-secretary-general')}
+            >
+              <img src={siteConfig.leadersRoster.find((person) => person.id === 'duncan-otieno')?.photo || '/images/ucp-logo.jpeg'} alt="Duncan Otieno, UCP Secretary General" className="img-focus-top" />
+              <div><span className="peek-kicker">EXECUTIVE TEAM</span><strong>Duncan Otieno</strong><small>Secretary General</small></div>
+              <ArrowUpRight size={16} />
+            </button>
           </div>
 
           <div className="leader-copy">

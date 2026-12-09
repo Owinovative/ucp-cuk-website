@@ -22,7 +22,7 @@ export interface ContributionPathway {
   presetRole?: string
 }
 
-export type MediaCategoryTag = 'Events & Leadership' | 'Campus Mobilization'
+export type MediaCategoryTag = 'Events & Leadership' | 'Campus Mobilization' | 'Comrades & Community'
 
 export interface MediaRegistryItem {
   id: string
@@ -84,7 +84,6 @@ export const siteConfig = {
     honorificName: 'Hon. Dr. Samuel Owino',
     title: 'Party Leader & Current CUK President (2025–2026)',
     image: '/images/dr-samuel-owino.jpeg',
-    executivePortrait: mediaUrl('dr-owino-executive-portrait.webp'),
     posterImage: mediaUrl('dr-owino-campaign-poster.webp'),
     podiumVideo: mediaUrl('dr-owino-podium-address.mp4'),
     podiumPoster: mediaUrl('poster-dr-owino-podium-address.webp'),
@@ -176,6 +175,17 @@ export const siteConfig = {
       pledge: 'Si Mimi Ni Sisi',
       photo: '/images/dr-samuel-owino.jpeg',
       featured: true,
+      category: 'Executive',
+    },
+    {
+      id: 'duncan-otieno',
+      name: 'Duncan Otieno',
+      seat: 'Secretary General',
+      portfolio: 'UCP Secretariat',
+      school: 'CUK Karen Campus',
+      bio: 'Serving comrades as UCP Secretary General.',
+      pledge: 'Service to Comrades',
+      photo: mediaUrl('ucp-duncan-otieno-secretary-general.webp'),
       category: 'Executive',
     },
     {
@@ -534,30 +544,6 @@ export const siteConfig = {
       title: 'Emcee Calvo — Chief Mobilizer',
       caption: 'Portrait of Emcee Calvo, grassroots coordinator for student campus energy.',
       location: 'CUK Campus',
-      category: 'Events & Leadership',
-      pages: ['/leader', '/media'],
-      focusTop: true,
-    },
-    {
-      id: 'img-dr-owino-exec',
-      originalFilename: 'WhatsApp Image 2026-12-09 at 09.49.23.jpeg',
-      type: 'image',
-      src: mediaUrl('dr-owino-executive-portrait.webp'),
-      title: 'Dr. Samuel Owino Executive Studio Portrait',
-      caption: 'Formal dark-suit studio portrait of UCP Party Leader Hon. Dr. Samuel Owino.',
-      location: 'Official Portrait',
-      category: 'Events & Leadership',
-      pages: ['/leader', '/media'],
-      focusTop: true,
-    },
-    {
-      id: 'img-dr-owino-presidential',
-      originalFilename: 'WhatsApp Image 2026-12-09 at 09.53.15 (1).jpeg',
-      type: 'image',
-      src: mediaUrl('dr-owino-presidential-portrait.webp'),
-      title: 'Dr. Samuel Owino Presidential Mandate Portrait',
-      caption: 'Three-piece suit official portrait of Party Leader & Current CUK President (2025–2026).',
-      location: 'Official Portrait',
       category: 'Events & Leadership',
       pages: ['/leader', '/media'],
       focusTop: true,
@@ -1236,6 +1222,72 @@ export const siteConfig = {
       category: 'Campus Mobilization',
       pages: ['/media'],
       focusTop: true,
+    },
+    {
+      id: 'img-ucp-comrade-studio', originalFilename: 'Previously published studio portrait (corrected attribution)',
+      type: 'image', src: mediaUrl('ucp-comrade-studio-portrait.webp'), title: 'UCP Comrade Official Portrait',
+      caption: 'Formal studio portrait of a Unified Comrades Party member at CUK Karen.', location: 'CUK Karen',
+      category: 'Comrades & Community', pages: ['/media'], focusTop: true,
+    },
+    {
+      id: 'img-reagan-mobilization', originalFilename: 'Reagan (Millionea).jpeg', type: 'image',
+      src: mediaUrl('ucp-reagan-mobilization-speech.webp'), title: 'Reagan at a Campus Mobilization',
+      caption: 'Reagan speaking with comrades during a campus mobilization moment.', location: 'CUK Karen',
+      category: 'Campus Mobilization', pages: ['/', '/media'], focusTop: true,
+    },
+    {
+      id: 'img-duncan-secretary-general', originalFilename: 'Duncan Otieno (Secretary general).jpeg', type: 'image',
+      src: mediaUrl('ucp-duncan-otieno-secretary-general.webp'), title: 'Duncan Otieno — Secretary General',
+      caption: 'Duncan Otieno, identified as UCP Secretary General, speaking at CUK Karen.', location: 'CUK Karen',
+      category: 'Events & Leadership', pages: ['/leader', '/media'], focusTop: true,
+    },
+    {
+      id: 'img-comrade-gathering', originalFilename: 'WhatsApp Image 2026-12-09 at 20.00.39 (1).jpeg', type: 'image',
+      src: mediaUrl('ucp-comrade-campus-gathering.webp'), title: 'Comrades in Conversation',
+      caption: 'A comrade shares a moment with fellow students on campus.', location: 'CUK Karen',
+      category: 'Comrades & Community', pages: ['/media'], focusTop: true,
+    },
+    {
+      id: 'img-comrade-campus-portrait', originalFilename: 'WhatsApp Image 2026-12-09 at 20.00.39.jpeg', type: 'image',
+      src: mediaUrl('ucp-comrade-campus-portrait.webp'), title: 'A Comrade on Campus',
+      caption: 'A student portrait from everyday campus life at CUK Karen.', location: 'CUK Karen',
+      category: 'Comrades & Community', pages: ['/media'], focusTop: true,
+    },
+    {
+      id: 'img-comrade-campus-portrait-two', originalFilename: 'WhatsApp Image 2026-12-09 at 13.24.06.jpeg', type: 'image',
+      src: mediaUrl('ucp-comrade-campus-portrait-two.webp'), title: 'Campus Portrait',
+      caption: 'A comrade captured in a relaxed campus portrait.', location: 'CUK Karen',
+      category: 'Comrades & Community', pages: ['/media'], focusTop: true,
+    },
+    {
+      id: 'img-comrade-walkabout', originalFilename: 'WhatsApp Image 2026-12-09 at 13.24.06 (1).jpeg', type: 'image',
+      src: mediaUrl('ucp-comrade-campus-walkabout.webp'), title: 'Comrades on a Campus Walkabout',
+      caption: 'Two comrades walking together through a green campus setting.', location: 'CUK Karen',
+      category: 'Campus Mobilization', pages: ['/media'], focusTop: true,
+    },
+    {
+      id: 'img-comrade-campus-visit', originalFilename: 'WhatsApp Image 2026-12-09 at 13.24.02.jpeg', type: 'image',
+      src: mediaUrl('ucp-comrade-campus-visit.webp'), title: 'Comrades Connect in the Community',
+      caption: 'Comrades meeting during a campus community visit.', location: 'CUK Karen',
+      category: 'Campus Mobilization', pages: ['/media'], focusTop: true,
+    },
+    {
+      id: 'img-comrade-standing', originalFilename: 'WhatsApp Image 2026-12-09 at 12.37.48.jpeg', type: 'image',
+      src: mediaUrl('ucp-comrade-campus-standing.webp'), title: 'A Comrade on Campus',
+      caption: 'A student portrait at a campus entrance.', location: 'CUK Karen',
+      category: 'Comrades & Community', pages: ['/media'], focusTop: true,
+    },
+    {
+      id: 'img-comrade-office', originalFilename: 'WhatsApp Image 2026-12-09 at 20.00.38.jpeg', type: 'image',
+      src: mediaUrl('ucp-comrade-campus-office.webp'), title: 'Comrades at the Campus Office',
+      caption: 'Students meeting together in a campus office.', location: 'CUK Karen',
+      category: 'Comrades & Community', pages: ['/media'], focusTop: true,
+    },
+    {
+      id: 'vid-comrade-campus-moment', originalFilename: 'WhatsApp Video 2026-12-09 at 13.35.39.mp4', type: 'video',
+      src: mediaUrl('ucp-comrade-campus-moment.mp4'), poster: mediaUrl('poster-ucp-comrade-campus-moment.webp'),
+      title: 'Comrades Together at CUK Karen', caption: 'A short campus gathering moment with UCP comrades.',
+      location: 'CUK Karen', category: 'Comrades & Community', pages: ['/', '/media'], durationLabel: '00:14', bentoSpan: 'wide',
     },
     {
       id: 'img-karen-cyclists',

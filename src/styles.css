@@ -4339,3 +4339,22 @@ video {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Fine finishing: precise portrait framing, layered cards, and quieter motion. */
+.leader-image-wrap img, .leader-preview-media img, .mini-roster-chip img, .leader-poster-peek img, .gallery-tile img { object-fit: cover; }
+.leader-image-wrap img, .leader-preview-media img, .mini-roster-chip img, .leader-poster-peek img { object-position: center top; }
+.leader-preview-card, .leader-poster-peek, .gallery-tile, .video-card { transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s ease, border-color .32s ease; }
+.leader-preview-card:hover, .leader-poster-peek:hover, .gallery-tile:hover, .video-card:hover { transform: translateY(-4px); box-shadow: 0 22px 52px rgba(5,19,50,.16); }
+.page-banner { position: relative; isolation: isolate; overflow: hidden; }
+.page-banner::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background: radial-gradient(ellipse at 78% 18%, rgba(200,150,46,.17), transparent 36%), linear-gradient(90deg, transparent 49.9%, rgba(255,255,255,.025) 50%, transparent 50.1%); background-size:auto, 54px 54px; }
+.gallery-tile img { transition: transform .65s cubic-bezier(.2,.8,.2,1); }
+.gallery-tile:hover img { transform: scale(1.045); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+.leader-secondary-visuals { grid-template-columns: 1fr; }
+
+@media (max-width: 700px) {
+  .floating-whatsapp { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .footer { padding-bottom: 92px; }
+}

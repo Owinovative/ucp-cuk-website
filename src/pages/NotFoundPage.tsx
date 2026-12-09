@@ -1,5 +1,6 @@
 import { ArrowRight, Home } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { allMediaAssets } from '../data/mediaCatalog'
 
 export function NotFoundPage() {
   return (
@@ -26,7 +27,7 @@ export function NotFoundPage() {
             <ArrowRight size={16} />
           </Link>
           <Link className="button button-outline-navy" to="/media">
-            <span>Browse Media Gallery (72)</span>
+            <span>Browse Media Gallery ({allMediaAssets.length})</span>
           </Link>
         </div>
       </div>

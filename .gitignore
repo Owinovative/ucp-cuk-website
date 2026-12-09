@@ -9,3 +9,5 @@ dist/
 MEDIA/
 public/media/
 .env.local
+
+new media/

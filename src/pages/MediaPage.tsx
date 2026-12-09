@@ -30,10 +30,10 @@ export function MediaPage() {
   const counts = useMemo<Record<MediaFilterId, number>>(
     () => ({
       all: allMediaAssets.length,
-      photos: allMediaAssets.filter((m) => m.type === 'image').length,
       videos: allMediaAssets.filter((m) => m.type === 'video').length,
       mobilization: allMediaAssets.filter((m) => m.category === 'Campus Mobilization').length,
       events: allMediaAssets.filter((m) => m.category === 'Events & Leadership').length,
+      community: allMediaAssets.filter((m) => m.category === 'Comrades & Community').length,
     }),
     []
   )
@@ -42,7 +42,7 @@ export function MediaPage() {
     <>
       <PageBanner
         crumb="Media & Campaign Reels"
-        eyebrow="COMPLETE CAMPUS ARCHIVE · 72 ASSETS"
+        eyebrow={`COMPLETE CAMPUS ARCHIVE · ${allMediaAssets.length} ASSETS`}
         title={
           <>
             Real comrades. <em className="editorial-serif">Real campus energy.</em>
@@ -99,7 +99,7 @@ export function MediaPage() {
 
             <div className="media-count-status">
               Showing <strong>{visibleItems.length}</strong> of {allMediaAssets.length} curated
-              assets ({counts.photos} Photos · {counts.videos} Videos)
+              assets ({allMediaAssets.filter((m) => m.type === 'image').length} Photos · {counts.videos} Videos)
             </div>
           </div>
 

@@ -18,7 +18,7 @@ import { useLightbox } from '../components/Layout'
 import { PageTransitionButton } from '../components/QuickHelpers'
 import { SocialIconLink, socialList } from '../components/SocialIcons'
 import { siteConfig } from '../config/siteConfig'
-import { getMediaById } from '../data/mediaCatalog'
+import { allMediaAssets, getMediaById } from '../data/mediaCatalog'
 import { mediaUrl } from '../utils/media'
 
 const pillarIcons = [BookOpen, Home, Wifi, Wallet, Trophy]
@@ -134,15 +134,15 @@ export function HomePage() {
                   <button
                     type="button"
                     className="showcase-tile"
-                    onClick={() => openLightboxById('img-photo1')}
+                    onClick={() => openLightboxById('img-duncan-secretary-general')}
                   >
                     <img
-                      src={mediaUrl('cuk-townhall-frontrow.webp')}
-                      alt="Dr. Samuel Owino and student leaders at a CUK lecture hall forum"
+                      src={mediaUrl('ucp-duncan-otieno-secretary-general.webp')}
+                      alt="Duncan Otieno, UCP Secretary General, speaking at CUK Karen"
                     />
                     <div className="showcase-overlay">
-                      <span className="collage-tag">TOWN HALLS</span>
-                      <strong>Listening First</strong>
+                      <span className="collage-tag">EXECUTIVE LEADERSHIP</span>
+                      <strong>Duncan Otieno · Secretary General</strong>
                     </div>
                   </button>
 
@@ -182,15 +182,15 @@ export function HomePage() {
                   <button
                     type="button"
                     className="showcase-tile"
-                    onClick={() => openLightboxById('img-karen-cyclists')}
+                    onClick={() => openLightboxById('vid-comrade-campus-moment')}
                   >
                     <img
-                      src={mediaUrl('cuk-karen-cyclists.webp')}
-                      alt="CUK comrades cycling past I Love Karen landmark"
+                      src={mediaUrl('poster-ucp-comrade-campus-moment.webp')}
+                      alt="UCP comrades gathered at CUK Karen"
                     />
                     <div className="showcase-overlay">
-                      <span className="collage-tag">KAREN PRIDE</span>
-                      <strong>Campus Community</strong>
+                      <span className="collage-tag">COMRADE GATHERING · 0:14</span>
+                      <strong>Moments Together</strong>
                     </div>
                   </button>
                 </div>
@@ -324,7 +324,7 @@ export function HomePage() {
                 CAMPUS MEDIA &amp; REELS
               </span>
               <h2>
-                72 real photos &amp; videos from <em className="editorial-serif">CUK Karen.</em>
+                {allMediaAssets.length} real photos &amp; videos from <em className="editorial-serif">CUK Karen.</em>
               </h2>
             </div>
             <div className="teaser-head-actions">
@@ -339,7 +339,7 @@ export function HomePage() {
               </a>
               <Link className="button button-navy" to="/media">
                 <Images size={16} />
-                <span>Open Full Media Gallery (72)</span>
+                <span>Open Full Media Gallery ({allMediaAssets.length})</span>
               </Link>
             </div>
           </div>

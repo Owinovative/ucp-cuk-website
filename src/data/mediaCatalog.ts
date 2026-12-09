@@ -4,31 +4,31 @@ export type MediaAsset = MediaRegistryItem
 
 export type MediaFilterId =
   | 'all'
-  | 'photos'
   | 'videos'
   | 'mobilization'
   | 'events'
+  | 'community'
 
 export const mediaFilters: { id: MediaFilterId; label: string }[] = [
-  { id: 'all', label: 'All Media' },
-  { id: 'photos', label: 'Photos' },
-  { id: 'videos', label: 'Videos & Reels' },
-  { id: 'mobilization', label: 'Campus Mobilization' },
+  { id: 'all', label: 'All' },
   { id: 'events', label: 'Events & Leadership' },
+  { id: 'mobilization', label: 'Campus Mobilization' },
+  { id: 'videos', label: 'Videos & Reels' },
+  { id: 'community', label: 'Comrades & Community' },
 ]
 
 export const allMediaAssets: MediaAsset[] = siteConfig.mediaCatalog
 
 export function filterMediaAssets(filter: MediaFilterId): MediaAsset[] {
   switch (filter) {
-    case 'photos':
-      return allMediaAssets.filter((m) => m.type === 'image')
     case 'videos':
       return allMediaAssets.filter((m) => m.type === 'video')
     case 'mobilization':
       return allMediaAssets.filter((m) => m.category === 'Campus Mobilization')
     case 'events':
       return allMediaAssets.filter((m) => m.category === 'Events & Leadership')
+    case 'community':
+      return allMediaAssets.filter((m) => m.category === 'Comrades & Community')
     default:
       return allMediaAssets
   }
