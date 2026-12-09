@@ -19,6 +19,7 @@ import { PageTransitionButton } from '../components/QuickHelpers'
 import { SocialIconLink, socialList } from '../components/SocialIcons'
 import { siteConfig } from '../config/siteConfig'
 import { getMediaById } from '../data/mediaCatalog'
+import { mediaUrl } from '../utils/media'
 
 const pillarIcons = [BookOpen, Home, Wifi, Wallet, Trophy]
 
@@ -121,7 +122,7 @@ export function HomePage() {
                     onClick={() => openLightboxById('img-ucp2-group')}
                   >
                     <img
-                      src="/media/ucp-anniversary-group.webp"
+                      src={mediaUrl('ucp-anniversary-group.webp')}
                       alt="UCP comrades united at CUK Karen Campus"
                     />
                     <div className="showcase-overlay">
@@ -136,7 +137,7 @@ export function HomePage() {
                     onClick={() => openLightboxById('img-photo1')}
                   >
                     <img
-                      src="/media/cuk-townhall-frontrow.webp"
+                      src={mediaUrl('cuk-townhall-frontrow.webp')}
                       alt="Dr. Samuel Owino and student leaders at a CUK lecture hall forum"
                     />
                     <div className="showcase-overlay">
@@ -151,7 +152,7 @@ export function HomePage() {
                     onClick={() => openLightboxById('img-sunroof-rally')}
                   >
                     <img
-                      src="/media/ucp-sunroof-rally.webp"
+                      src={mediaUrl('ucp-sunroof-rally.webp')}
                       alt="Dr. Samuel Owino engaging supporters on the campaign trail"
                     />
                     <div className="showcase-overlay">
@@ -166,7 +167,7 @@ export function HomePage() {
                     onClick={() => openLightboxById('vid-dr-owino-podium')}
                   >
                     <img
-                      src="/media/poster-dr-owino-podium-address.webp"
+                      src={mediaUrl('poster-dr-owino-podium-address.webp')}
                       alt="Dr. Samuel Owino podium address video preview"
                     />
                     <span className="showcase-play-circle" aria-hidden="true">
@@ -184,7 +185,7 @@ export function HomePage() {
                     onClick={() => openLightboxById('img-karen-cyclists')}
                   >
                     <img
-                      src="/media/cuk-karen-cyclists.webp"
+                      src={mediaUrl('cuk-karen-cyclists.webp')}
                       alt="CUK comrades cycling past I Love Karen landmark"
                     />
                     <div className="showcase-overlay">

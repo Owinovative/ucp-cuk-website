@@ -21,6 +21,7 @@ import {
   siteConfig,
   type ContributionPathwayId,
 } from '../config/siteConfig'
+import { mediaUrl } from '../utils/media'
 
 export type ContributeTab = 'aspirant' | 'volunteer' | 'voice'
 
@@ -1011,7 +1012,7 @@ export function ContributePortal({
                 </p>
                 <div className="desk-aside-photo">
                   <img
-                    src="/media/ucp-solidarity-tote.webp"
+                    src={mediaUrl('ucp-solidarity-tote.webp')}
                     alt="UCP comrades smiling on campus"
                     loading="lazy"
                     decoding="async"
@@ -1145,7 +1146,7 @@ export function ContributePortal({
                 </p>
                 <div className="desk-aside-photo">
                   <img
-                    src="/media/cuk-lecture-hall-dialogue.webp"
+                    src={mediaUrl('cuk-lecture-hall-dialogue.webp')}
                     alt="CUK student dialogue in lecture hall"
                     loading="lazy"
                     decoding="async"

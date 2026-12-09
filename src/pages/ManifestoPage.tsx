@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom'
 import { useLightbox } from '../components/Layout'
 import { PageBanner } from '../components/PageBanner'
 import { siteConfig } from '../config/siteConfig'
+import { mediaUrl } from '../utils/media'
 
 const pillarIcons = [BookOpen, Home, Wifi, Wallet, Trophy]
 const qualities = [
@@ -92,7 +93,7 @@ export function ManifestoPage() {
                 onClick={() => openLightboxById('img-ucp2-cake')}
               >
                 <img
-                  src="/media/ucp-anniversary-cake.webp"
+                  src={mediaUrl('ucp-anniversary-cake.webp')}
                   alt="UCP 2nd Anniversary cake inscribed Si Mimi Ni Sisi"
                   loading="lazy"
                 />
@@ -104,7 +105,7 @@ export function ManifestoPage() {
                 onClick={() => openLightboxById('img-pillars-dialogue')}
               >
                 <img
-                  src="/media/cuk-pillars-dialogue.webp"
+                  src={mediaUrl('cuk-pillars-dialogue.webp')}
                   alt="Comrades conversing at CUK Karen blue colonnade"
                   loading="lazy"
                   className="img-focus-top"
@@ -117,7 +118,7 @@ export function ManifestoPage() {
                 onClick={() => openLightboxById('img-sisters-unity')}
               >
                 <img
-                  src="/media/ucp-sisters-unity.webp"
+                  src={mediaUrl('ucp-sisters-unity.webp')}
                   alt="Female comrades in official UCP blue t-shirts"
                   loading="lazy"
                   className="img-focus-top"

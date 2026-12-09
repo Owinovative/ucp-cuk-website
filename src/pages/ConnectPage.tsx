@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { PageBanner } from '../components/PageBanner'
 import { socialList } from '../components/SocialIcons'
 import { buildWhatsAppUrl, isLiveSocialUrl, siteConfig } from '../config/siteConfig'
+import { mediaUrl } from '../utils/media'
 
 const quickInquiryShortcuts = [
   {
@@ -94,7 +95,7 @@ export function ConnectPage() {
               <div className="campus-info-card">
                 <div className="campus-info-media">
                   <img
-                    src="/media/cuk-karen-cyclists.webp"
+                    src={mediaUrl('cuk-karen-cyclists.webp')}
                     alt="CUK comrades in Karen, Nairobi"
                     className="img-focus-top"
                   />
