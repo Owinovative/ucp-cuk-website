@@ -37,15 +37,15 @@ export function Layout() {
   return (
     <div className="app-shell">
       <ScrollToTop />
-      <Navbar />
+      {!pathname.startsWith('/admin') && <Navbar />}
 
       <main className="page-transition" key={pathname}>
         <Outlet context={{ openLightbox, openLightboxById } satisfies LayoutOutletContext} />
       </main>
 
-      <Footer />
+      {!pathname.startsWith('/admin') && <Footer />}
 
-      <a
+      {!pathname.startsWith('/admin') && <a
         className="floating-whatsapp"
         href={siteConfig.contact.whatsappDefaultUrl}
         aria-label={`Chat with UCP Secretariat on WhatsApp at ${siteConfig.contact.whatsappLocal}`}
@@ -54,7 +54,7 @@ export function Layout() {
       >
         <MessageCircle size={20} />
         <span>WhatsApp · {siteConfig.contact.whatsappLocal}</span>
-      </a>
+      </a>}
 
       <LightboxModal
         items={lightboxPool}

@@ -11,3 +11,5 @@ public/media/
 .env.local
 
 new media/
+
+!/.env.example

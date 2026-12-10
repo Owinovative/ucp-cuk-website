@@ -7,6 +7,9 @@ import { LeaderPage } from './pages/LeaderPage'
 import { ManifestoPage } from './pages/ManifestoPage'
 import { MediaPage } from './pages/MediaPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { AdminLoginPage } from './admin/AdminLoginPage'
+import { AdminDashboardPage } from './admin/AdminDashboardPage'
+import { AdminRouteGuard } from './admin/AdminRouteGuard'
 
 function App() {
   return (
@@ -19,6 +22,10 @@ function App() {
           <Route path="/media" element={<MediaPage />} />
           <Route path="/contribute" element={<ContributePage />} />
           <Route path="/connect" element={<ConnectPage />} />
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route element={<AdminRouteGuard />}>
+            <Route path="/admin" element={<AdminDashboardPage />} />
+          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

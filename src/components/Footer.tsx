@@ -52,6 +52,7 @@ export function Footer() {
             <Link className="footer-action-link" to="/contribute?pathway=aspirant">
               Aspirant Vetting Portal →
             </Link>
+            <Link className="footer-portal-link" to="/admin">Leadership Portal <ArrowUpRight size={13} /></Link>
           </div>
 
           <div className="footer-contact">

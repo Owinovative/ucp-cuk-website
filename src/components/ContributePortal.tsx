@@ -22,6 +22,8 @@ import {
   type ContributionPathwayId,
 } from '../config/siteConfig'
 import { mediaUrl } from '../utils/media'
+import { SchoolDepartmentFields } from './SchoolDepartmentFields'
+import { submitPublicRecord } from '../services/adminBackend'
 
 export type ContributeTab = 'aspirant' | 'volunteer' | 'voice'
 
@@ -37,6 +39,8 @@ interface AspirantFormState {
   ballotName: string
   regNumber: string
   school: string
+  department: string
+  programmeLevel: string
   year: string
   phone: string
   email: string
@@ -58,6 +62,8 @@ const initialAspirantState: AspirantFormState = {
   ballotName: '',
   regNumber: '',
   school: '',
+  department: '',
+  programmeLevel: '',
   year: '',
   phone: '',
   email: '',
@@ -91,6 +97,8 @@ function buildAspirantSummaryText(record: SubmittedAspirantRecord): string {
     `Ballot / Popular Name: ${record.ballotName.trim() || 'N/A'}`,
     `CUK Reg / Admission No: ${record.regNumber}`,
     `School / Faculty: ${record.school}`,
+    `Department: ${record.department}`,
+    `Programme Level: ${record.programmeLevel}`,
     `Year of Study: ${record.year}`,
     `WhatsApp / Phone: ${record.phone}`,
     `Email: ${record.email}`,
@@ -121,6 +129,8 @@ export function ContributePortal({
   const [volunteerFields, setVolunteerFields] = useState({
     name: '',
     school: '',
+    department: '',
+    programmeLevel: '',
     year: '',
     phone: '',
     role: 'Registered UCP Member',
@@ -128,9 +138,15 @@ export function ContributePortal({
   })
   const [volunteerSubmitted, setVolunteerSubmitted] = useState(false)
 
+  const [voiceSchool, setVoiceSchool] = useState('')
+  const [voiceDepartment, setVoiceDepartment] = useState('')
+  const [voiceProgrammeLevel, setVoiceProgrammeLevel] = useState('')
+  const [submissionError, setSubmissionError] = useState('')
   const [voiceTopic, setVoiceTopic] = useState('Academic & Lecture Support')
   const [voiceMessage, setVoiceMessage] = useState('')
   const [voiceAnonymous, setVoiceAnonymous] = useState(true)
+  const [voiceName, setVoiceName] = useState('')
+  const [voicePhone, setVoicePhone] = useState('')
   const [voiceSubmitted, setVoiceSubmitted] = useState(false)
 
   // Keep volunteer dropdown synced when user clicks one of the 5 contribution pathway cards
@@ -158,8 +174,8 @@ export function ContributePortal({
     if (!aspirant.regNumber.trim() || aspirant.regNumber.trim().length < 4) {
       errors.regNumber = 'Enter your valid CUK admission / registration number.'
     }
-    if (!aspirant.school) {
-      errors.school = 'Select your School / Faculty.'
+    if (!aspirant.school || !aspirant.department || !aspirant.programmeLevel) {
+      errors.school = 'Select your official School / Institute, Department, and Programme Level.'
     }
     if (!aspirant.year) {
       errors.year = 'Select your year of study.'
@@ -221,6 +237,10 @@ export function ContributePortal({
       }),
     }
 
+    setSubmissionError('')
+    try {
+      await submitPublicRecord('aspirant_applications', { reference_code: record.referenceCode, full_name: record.legalName, ballot_name: record.ballotName, reg_number: record.regNumber, school: record.school, department: record.department, programme_level: record.programmeLevel, year: record.year, phone: record.phone, email: record.email, seat: record.resolvedSeat, pitch: record.pitch, prior_leadership: record.experience, status: 'Submitted' })
+    } catch (error) { setSubmissionError(error instanceof Error ? error.message : 'Unable to save application. Please try again.'); return }
     setSubmittedAspirant(record)
     setCopiedSummary(false)
 
@@ -250,9 +270,10 @@ export function ContributePortal({
     }
   }
 
-  const handleVolunteerSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setVolunteerSubmitted(true)
+  const handleVolunteerSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); setSubmissionError('')
+    try { await submitPublicRecord('member_registrations', { full_name: volunteerFields.name, school: volunteerFields.school, department: volunteerFields.department, programme_level: volunteerFields.programmeLevel, year: volunteerFields.year, phone: volunteerFields.phone, volunteer_track: volunteerFields.role, notes: volunteerFields.notes, status: 'New' }); setVolunteerSubmitted(true) }
+    catch (error) { setSubmissionError(error instanceof Error ? error.message : 'Unable to save registration. Please try again.') }
   }
 
   const openVolunteerWhatsApp = () => {
@@ -261,6 +282,8 @@ export function ContributePortal({
       `Pathway / Role: ${volunteerFields.role}`,
       `Full Name: ${volunteerFields.name}`,
       `School / Faculty: ${volunteerFields.school}`,
+      `Department: ${volunteerFields.department}`,
+      `Programme Level: ${volunteerFields.programmeLevel}`,
       `Year of Study: ${volunteerFields.year}`,
       `Phone: ${volunteerFields.phone}`,
       volunteerFields.notes.trim() ? `Skills / Notes: ${volunteerFields.notes.trim()}` : '',
@@ -272,9 +295,10 @@ export function ContributePortal({
     window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer')
   }
 
-  const handleVoiceSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setVoiceSubmitted(true)
+  const handleVoiceSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); setSubmissionError('')
+    try { await submitPublicRecord('comrades_issues', { full_name: voiceAnonymous ? null : voiceName, phone: voiceAnonymous ? null : voicePhone, is_anonymous: voiceAnonymous, school: voiceSchool, department: voiceDepartment, programme_level: voiceProgrammeLevel, topic: voiceTopic, message: voiceMessage, status: 'New', priority: 'Medium' }); setVoiceSubmitted(true) }
+    catch (error) { setSubmissionError(error instanceof Error ? error.message : 'Unable to save your note. Please try again.') }
   }
 
   const openVoiceWhatsApp = () => {
@@ -548,6 +572,7 @@ export function ContributePortal({
                     </div>
                   ) : (
                     <form className="aspirant-form" onSubmit={handleAspirantSubmit} noValidate>
+                      {submissionError && <p className="admin-form-error">{submissionError}</p>}
                       <div className="form-head-bar">
                         <div>
                           <span className="card-eyebrow">ASPIRANT INTEREST &amp; VETTING FORM</span>
@@ -641,31 +666,13 @@ export function ContributePortal({
                             </label>
                           </div>
 
-                          <label>
-                            School / Faculty at CUK *
-                            <span className="select-wrap">
-                              <select
-                                required
-                                value={aspirant.school}
-                                onChange={(e) =>
-                                  setAspirant({ ...aspirant, school: e.target.value })
-                                }
-                              >
-                                <option value="" disabled>
-                                  Select your School or Faculty
-                                </option>
-                                {siteConfig.cukSchools.map((sch) => (
-                                  <option key={sch} value={sch}>
-                                    {sch}
-                                  </option>
-                                ))}
-                              </select>
-                              <ChevronDown size={16} />
-                            </span>
-                            {aspirantErrors.school && (
-                              <span className="field-error">{aspirantErrors.school}</span>
-                            )}
-                          </label>
+                          <SchoolDepartmentFields
+                            school={aspirant.school} department={aspirant.department} programmeLevel={aspirant.programmeLevel}
+                            onSchoolChange={(school, department) => setAspirant({ ...aspirant, school, department })}
+                            onDepartmentChange={(department) => setAspirant({ ...aspirant, department })}
+                            onProgrammeLevelChange={(programmeLevel) => setAspirant({ ...aspirant, programmeLevel })}
+                          />
+                          {aspirantErrors.school && <span className="field-error">{aspirantErrors.school}</span>}
 
                           <div className="form-row">
                             <label>
@@ -884,7 +891,7 @@ export function ContributePortal({
                   </div>
                 ) : (
                   <form className="join-form" onSubmit={handleVolunteerSubmit}>
-                    <div className="form-row">
+                    <div>
                       <label>
                         Full Name *
                         <input
@@ -897,28 +904,12 @@ export function ContributePortal({
                           autoComplete="name"
                         />
                       </label>
-                      <label>
-                        School / Faculty *
-                        <span className="select-wrap">
-                          <select
-                            required
-                            value={volunteerFields.school}
-                            onChange={(e) =>
-                              setVolunteerFields({ ...volunteerFields, school: e.target.value })
-                            }
-                          >
-                            <option value="" disabled>
-                              Select school
-                            </option>
-                            {siteConfig.cukSchools.map((sch) => (
-                              <option key={sch} value={sch}>
-                                {sch}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown size={16} />
-                        </span>
-                      </label>
+                      <SchoolDepartmentFields
+                        school={volunteerFields.school} department={volunteerFields.department} programmeLevel={volunteerFields.programmeLevel}
+                        onSchoolChange={(school, department) => setVolunteerFields({ ...volunteerFields, school, department })}
+                        onDepartmentChange={(department) => setVolunteerFields({ ...volunteerFields, department })}
+                        onProgrammeLevelChange={(programmeLevel) => setVolunteerFields({ ...volunteerFields, programmeLevel })}
+                      />
                     </div>
 
                     <div className="form-row">
@@ -1084,6 +1075,7 @@ export function ContributePortal({
                   </div>
                 ) : (
                   <form className="issue-form" onSubmit={handleVoiceSubmit}>
+                    {submissionError && <p className="admin-form-error">{submissionError}</p>}
                     <label>
                       Issue or Policy Area
                       <span className="select-wrap">
@@ -1102,6 +1094,13 @@ export function ContributePortal({
                       </span>
                     </label>
 
+                    <SchoolDepartmentFields school={voiceSchool} department={voiceDepartment} programmeLevel={voiceProgrammeLevel}
+                      onSchoolChange={(school, department) => { setVoiceSchool(school); setVoiceDepartment(department) }}
+                      onDepartmentChange={setVoiceDepartment} onProgrammeLevelChange={setVoiceProgrammeLevel} />
+                    {!voiceAnonymous && <div className="form-row">
+                      <label>Your Name *<input required value={voiceName} onChange={(e) => setVoiceName(e.target.value)} placeholder="Your full name" /></label>
+                      <label>Phone for follow-up *<input required type="tel" value={voicePhone} onChange={(e) => setVoicePhone(e.target.value)} placeholder="0712 345 678" /></label>
+                    </div>}
                     <label>
                       Your Message *
                       <textarea
@@ -1116,7 +1115,7 @@ export function ContributePortal({
                     <label className="toggle-row">
                       <span className="toggle-copy">
                         <strong>Submit anonymously</strong>
-                        <small>Your name and identity stay hidden in local submissions.</small>
+                        <small>Your name and phone are not requested or stored with an anonymous report.</small>
                       </span>
                       <span className={`toggle ${voiceAnonymous ? 'on' : ''}`}>
                         <input

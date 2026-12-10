@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useLightbox } from '../components/Layout'
 import { PageBanner } from '../components/PageBanner'
 import { siteConfig, type ExecutiveMember } from '../config/siteConfig'
+import { cukAcademics } from '../config/cukAcademics'
 
 type RosterFilter = 'All' | ExecutiveMember['category']
 
@@ -11,20 +12,24 @@ export function LeaderPage() {
   const { openLightboxById } = useLightbox()
   const [rosterFilter, setRosterFilter] = useState<RosterFilter>('All')
   const [searchQuery, setSearchQuery] = useState('')
+  const [academicSchool, setAcademicSchool] = useState('')
+  const [academicDepartment, setAcademicDepartment] = useState('')
 
   const filteredRoster = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
     return siteConfig.leadersRoster.filter((person) => {
       const matchesCat = rosterFilter === 'All' || person.category === rosterFilter
+      const matchesSchool = !academicSchool || person.school === academicSchool
+      const matchesDepartment = !academicDepartment || ('department' in person && person.department === academicDepartment)
       const matchesQuery =
         !q ||
         person.name.toLowerCase().includes(q) ||
         person.seat.toLowerCase().includes(q) ||
         person.school.toLowerCase().includes(q) ||
         person.portfolio.toLowerCase().includes(q)
-      return matchesCat && matchesQuery
+      return matchesCat && matchesSchool && matchesDepartment && matchesQuery
     })
-  }, [rosterFilter, searchQuery])
+  }, [rosterFilter, searchQuery, academicSchool, academicDepartment])
 
   return (
     <>
@@ -188,6 +193,14 @@ export function LeaderPage() {
                 />
               </div>
 
+              <div className="roster-academic-filters">
+                <label>School / Institute<select value={academicSchool} onChange={(e) => { setAcademicSchool(e.target.value); setAcademicDepartment('') }}>
+                  <option value="">All CUK Schools / Institutes</option>{cukAcademics.map((unit) => <option key={unit.name}>{unit.name}</option>)}
+                </select></label>
+                <label>Department<select value={academicDepartment} onChange={(e) => setAcademicDepartment(e.target.value)} disabled={!academicSchool}>
+                  <option value="">All Departments</option>{(cukAcademics.find((unit) => unit.name === academicSchool)?.departments || []).map((department) => <option key={department}>{department}</option>)}
+                </select></label>
+              </div>
               <div className="roster-filter-pills" role="tablist" aria-label="Filter roster">
                 {(['All', 'Executive', 'Leadership', 'Aspirants'] as RosterFilter[]).map((cat) => (
                   <button

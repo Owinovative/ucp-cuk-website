@@ -1,3 +1,5 @@
+import { cukSchools } from './cukAcademics'
+export { cukAcademics, cukSchools, departmentsForSchool, programmeLevels } from './cukAcademics'
 import { mediaUrl } from '../utils/media'
 
 export type SocialKey = 'tiktok' | 'whatsappContact' | 'whatsappChannel' | 'facebook' | 'instagram'
@@ -46,6 +48,7 @@ export interface ExecutiveMember {
   seat: string
   portfolio: string
   school: string
+  department?: string
   bio: string
   pledge: string
   photo: string
@@ -226,7 +229,7 @@ export const siteConfig = {
       name: 'CPA Brooklyn Awimbo',
       seat: 'Party Treasurer',
       portfolio: 'Finance & Transparency Desk',
-      school: 'School of Business & Economics (BCom Accounting)',
+      school: 'School of Business and Economics (SBE)',
       bio: 'Upholding transparent budgeting, accountable campaign stewardship, and bursary/HELB literacy for comrades.',
       pledge: 'Zero-Tolerance Accountability',
       photo: mediaUrl('brooklyn-awimbo-treasurer.webp'),
@@ -259,7 +262,7 @@ export const siteConfig = {
       name: '2026/27 UCP Aspirants',
       seat: 'Vetting Portal Open',
       portfolio: 'Incoming Student Leaders',
-      school: 'All Faculties · Karen Campus',
+      school: 'All CUK Schools & Institutes',
       bio: 'Committed comrades stepping up to contest CUKSA executive and congress seats under official UCP Party Leadership vetting.',
       pledge: 'Apply for Vetting',
       photo: mediaUrl('ucp-solidarity-tote.webp'),
@@ -347,15 +350,8 @@ export const siteConfig = {
       description: 'Approved aspirants are unveiled on the UCP ballot & official party directory.',
     },
   ],
-  cukSchools: [
-    'School of Business & Economics (SBE)',
-    'School of Computing & Mathematics (SCM)',
-    'School of Co-operatives & Community Development (SCCD)',
-    'School of Humanities & Social Sciences (SHSS)',
-    'School of Nursing & Health Sciences (SNHS)',
-    'Postgraduate / Diploma / Certificate Programme',
-  ],
-  studyYears: ['1st Year', '2nd Year', '3rd Year', '4th Year', 'Postgraduate / Other'],
+  cukSchools,
+  studyYears: ['1st Year', '2nd Year', '3rd Year', '4th Year'],
   aspirantSeats: [
     'CUKSA President',
     'Deputy President',
